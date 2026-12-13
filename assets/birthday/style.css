@@ -36,7 +36,9 @@ body{
     background-image:
         repeating-linear-gradient(0deg,  transparent 0 9px, rgba(206,118,142,.28) 9px 18px),
         repeating-linear-gradient(90deg, transparent 0 9px, rgba(206,118,142,.28) 9px 18px);
-    backdrop-filter: blur(15px);
+    /* NOTE: a backdrop-filter here was removed for mobile performance.
+       The background above is fully opaque, so the blur of the page
+       behind the card was never visible — only its per-frame GPU cost. */
      margin-top: 30px;
     width: 95%;
     max-width: 1200px;
@@ -171,7 +173,8 @@ body{
         repeating-linear-gradient(0deg,  transparent 0 9px, rgba(206,118,142,.28) 9px 18px),
         repeating-linear-gradient(90deg, transparent 0 9px, rgba(206,118,142,.28) 9px 18px);
 
-    backdrop-filter: blur(10px);
+    /* backdrop-filter blur(10px) removed: invisible behind the opaque
+       gingham background, costly per frame on mobile GPUs. */
 
     border-radius:20px;
 
@@ -506,8 +509,8 @@ body{
     background-image:
         repeating-linear-gradient(0deg,  transparent 0 9px, rgba(206,118,142,.28) 9px 18px),
         repeating-linear-gradient(90deg, transparent 0 9px, rgba(206,118,142,.28) 9px 18px);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    /* backdrop-filter blur(20px) removed: invisible behind the opaque
+       gingham background, costly per frame on mobile GPUs. */
 
     border: 3px solid #d97b73;   /* --coral window frame from love.css */
 
@@ -1030,4 +1033,67 @@ h3{
     background:#f0b6c6;
     color:#7a2230;
     box-shadow:0 4px 0 0 #d97b73;
+}
+
+/* ============================================================
+   PERFORMANCE — work that cannot be seen must not run
+   ============================================================
+   The message scene (z-index 1000000) covers this entire page, so
+   everything underneath it is invisible: pause those animations and the
+   interval-spawned hearts/balloons instead of paying for them on every
+   frame. Nothing here is ever visible while the class is set, so the
+   design is unchanged. script.js adds/removes `scene-open` on <html>. */
+html.scene-open .fx,
+html.scene-open .fx__aurora::before,
+html.scene-open .fx__aurora::after,
+html.scene-open .fx__grain,
+html.scene-open .balloon,
+html.scene-open .heart,
+html.scene-open .sparkle,
+html.scene-open .hero,
+html.scene-open .hero h1,
+html.scene-open .hero .subtitle,
+html.scene-open .hero button,
+html.scene-open .surprise,
+html.scene-open #giftBox,
+html.scene-open .gallery,
+html.scene-open #videoSection,
+html.scene-open #letterSection,
+html.scene-open .thanks{
+    animation-play-state:paused;
+}
+
+/* ============================================================
+   REDUCED MOTION (mirrors love.css — same policy, same page)
+   Only the decorative loops stop; the typewriter, the caret and every
+   scene transition stay exactly as they are.
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+    .fx__aurora::before,
+    .fx__aurora::after,
+    .fx__grain,
+    .balloon,
+    .heart,
+    .sparkle,
+    .hero,
+    .hero h1,
+    .hero .subtitle,
+    .hero button,
+    #giftBox,
+    #thanksSection button,
+    .message-particle,
+    .message-scene__btn{
+        animation:none;
+    }
+    .message-scene__bg{
+        /* skip the slow zoom but keep its finished framing */
+        animation:none;
+        transform:scale(1);
+    }
+    .hero,
+    .surprise,
+    button,
+    #slider{
+        transition-duration:.001s;
+    }
 }

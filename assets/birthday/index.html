@@ -82,7 +82,9 @@
         Every picture holds a beautiful story ❤️
     </p>
 
-    <img id="slider" src="../images/gallery/placeholder-1.png" alt="Memory">
+    <!-- loading="lazy": the gallery is hidden in the current flow, so the
+         browser defers this image until the section is actually shown. -->
+    <img id="slider" src="../images/gallery/placeholder-1.png" alt="Memory" loading="lazy">
     <div class="controls">
     <button onclick="prevPhoto()">⬅ Prev</button>
     <button onclick="nextPhoto()">Next ➡</button>
@@ -158,7 +160,9 @@ behavior:'smooth'
 </div>
 <!-- ==================================================================== -->
 
-<audio id="music" loop>
+<!-- preload="none": the 1.9 MB track must not touch the network until the
+     gift box is clicked (script.js > showSurprise loads it on that click). -->
+<audio id="music" loop preload="none">
     <source src="../audio/birthday.mp3" type="audio/mpeg">
 </audio>
 

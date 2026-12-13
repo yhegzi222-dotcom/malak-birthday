@@ -33,12 +33,13 @@ function applyContent() {
     applyText(document.getElementById("thanksHeading"), C.thanksHeading);
     applyText(document.getElementById("backToTopBtn"), C.backToTopLabel);
 
-    // Music file from the central config.
+    // Music file from the central config. Only the path is set here —
+    // preload="none" means no download happens until showSurprise()
+    // calls music.load() on the gift click.
     const music = document.getElementById("music");
     const musicSource = music ? music.querySelector("source") : null;
     if (musicSource && C.musicFile) {
         musicSource.src = C.musicFile;
-        music.load();
     }
 
     // First gallery image from the central config.
@@ -79,15 +80,38 @@ if(gift){
 
     const music = document.getElementById("music");
 
-    music.currentTime = 0.3;
+    // Start the music here, on the click (the design's intent) — the
+    // track was not downloaded when the page opened (preload="none").
+    if (music) {
+        music.load();
+        music.currentTime = 0.3;
 
-    music.play()
-    .then(() => {
-        console.log("Music started");
-    })
-    .catch((err) => {
-        console.log(err);
-    });
+        music.play()
+        .then(() => {
+            console.log("Music started");
+        })
+        .catch((err) => {
+            console.log(err);
+        });
+    }
+}
+
+/* ---- decorative-motion gate ------------------------------------------
+   The hearts, balloons, sparkles and background confetti must look and
+   behave exactly the same on screen, but they must not do any work while
+   nobody can see them:
+     - the full-screen message scene covers this page (z-index 1000000),
+     - the tab/iframe is in the background,
+     - the visitor asked the OS for reduced motion.
+   User-triggered one-shot bursts (the gift confetti, the firework show)
+   are deliberately not gated: they are momentary rewards, not loops. */
+const decorativeMotionOK =
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function decorativeVisible() {
+    return decorativeMotionOK &&
+        !document.hidden &&
+        !document.documentElement.classList.contains("scene-open");
 }
 
 let sliderInterval;
@@ -97,6 +121,11 @@ function showGallery() {
     document.getElementById("surprise").style.display = "none";
     document.getElementById("gallery").style.display = "block";
     document.getElementById("videoSection").style.display = "block";
+
+    // The section is on screen now, so (and only now) the video files
+    // from content.js may be attached — up to 19 MB stays off the
+    // network until this moment.
+    attachVideoSources();
 
     document.getElementById("gallery").scrollIntoView({
         behavior: "smooth"
@@ -132,6 +161,9 @@ function openMessageScene() {
     scene.classList.remove("is-open");
     void scene.offsetWidth;
     scene.classList.add("is-open");
+    // Everything on this page now sits behind the opaque scene: CSS
+    // pauses it (style.css html.scene-open) and the spawn loops skip it.
+    document.documentElement.classList.add("scene-open");
 
     spawnSceneParticles(scene);
     document.body.style.overflow = "hidden";
@@ -306,7 +338,11 @@ function spawnSceneParticles(scene) {
 }
 /* ------------------------------------------------------------------------ */
 
-/* ---- video players rendered from content.js > videoFiles -------------- */
+/* ---- video players rendered from content.js > videoFiles --------------
+   The players are created with the page, but their files are attached
+   only when the section is actually revealed (showGallery). With
+   preload="none" nothing is downloaded before then — the section is
+   hidden in the current flow, so the 19 MB file normally never loads. */
 function renderVideos() {
 
     const wrap = document.getElementById("videoList");
@@ -321,14 +357,22 @@ function renderVideos() {
     files.forEach(function (src) {
         const video = document.createElement("video");
         video.controls = true;
-        video.preload = "metadata";
+        video.preload = "none";
+        video.dataset.src = src;
 
-        const source = document.createElement("source");
-        source.src = src;
-        source.type = "video/mp4";
-
-        video.appendChild(source);
         wrap.appendChild(video);
+    });
+}
+
+function attachVideoSources() {
+    const videos = document.querySelectorAll("#videoList video[data-src]");
+    videos.forEach(function (video) {
+        const source = document.createElement("source");
+        source.src = video.dataset.src;
+        source.type = "video/mp4";
+        video.appendChild(source);
+        delete video.dataset.src;
+        video.load();
     });
 }
 /* ------------------------------------------------------------------------ */
@@ -418,6 +462,9 @@ function showLetter(){
 }
 setInterval(function(){
 
+    // No new hearts while they cannot be seen (see decorativeVisible).
+    if (!decorativeVisible()) return;
+
     const heart = document.createElement("div");
 
     heart.classList.add("heart");
@@ -441,6 +488,10 @@ setInterval(function(){
 if (typeof confetti === "function") {
 
     setInterval(() => {
+
+        // The canvas sits behind the message scene and the hidden tab:
+        // skip drawing what no one can see.
+        if (!decorativeVisible()) return;
 
         confetti({
             particleCount: 5,
@@ -499,6 +550,9 @@ window.addEventListener("load", function () {
 });
 document.addEventListener("mousemove", function(e){
 
+    // Sparkles are decorative: skip them when they would be invisible.
+    if (!decorativeVisible()) return;
+
     const sparkle = document.createElement("div");
 
     sparkle.className = "sparkle";
@@ -514,6 +568,9 @@ document.addEventListener("mousemove", function(e){
 
 });
 setInterval(() => {
+
+    // No new balloons while they cannot be seen (see decorativeVisible).
+    if (!decorativeVisible()) return;
 
     const balloon = document.createElement("div");
 

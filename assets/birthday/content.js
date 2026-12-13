@@ -77,8 +77,10 @@ window.BIRTHDAY_CONTENT = {
   finalMessage: "كل سنة وإنتِ طيبة يا بطتييي ❤️\nربنا يخليي ليا ينورعيني وحياتي كلها وميحرمنيش منك ابدا ويارب الايام والسنين الجايه كلها اشوفك مبسوطه وكويسه ومحققه كل اللي فنفسك🥰🫂",
 
   // Full-screen background of the message scene — the real photo of you
-  // and Malak: assets/images/backgrounds/malak-and-moon.png
-  messageBackground: "../images/backgrounds/malak-and-moon.png",
+  // and Malak: assets/images/backgrounds/malak-and-moon.webp
+  // (WebP of the original malak-and-moon.png — same 1086x1448 picture,
+  //  2.05 MB -> 0.12 MB, which matters a lot on mobile data)
+  messageBackground: "../images/backgrounds/malak-and-moon.webp",
 
   /* ---------------------------------------------------------------------
      GALLERY — your photos (the slider cycles through ALL of them)
