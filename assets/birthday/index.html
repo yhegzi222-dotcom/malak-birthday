@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Premium Birthday Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Arabic display face used by the final "View Message" scene -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <!-- External CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+<!-- Same atmosphere markup as the Love Letter page (love.css .fx) so both
+     experiences share one identical background. -->
+<div class="fx" aria-hidden="true">
+    <div class="fx__aurora"></div>
+    <div class="fx__vignette"></div>
+    <div class="fx__grain"></div>
+</div>
+<div id="loader">
+    <h1 id="loaderText">🎂 Loading Surprise...</h1>
+</div>
+    <div class="balloon balloon1"></div>
+<div class="balloon balloon2"></div>
+<div class="balloon balloon3"></div>
+<div class="balloon balloon4"></div>
+<div class="heart">❤️</div>
+<div class="heart h2">💖</div>
+<div class="heart h3">💕</div>
+    <!-- Hero Section Starts -->
+
+<section class="hero" id="hero">
+
+    <h1 id="heroTitle">Happy Birthday 🎂</h1>
+
+    <p class="subtitle" id="heroSubtitle">
+        ✨ Celebrate Every Moment ✨
+    </p>
+
+    <p id="typing"></p>
+
+    <p id="heroWishing">
+        Wishing you happiness, success and countless beautiful memories.
+    </p>
+
+    <div id="giftBox" onclick="showSurprise()">
+        🎁
+    </div>
+
+    <p id="giftHint">Click the Gift to Open Your Surprise ❤️</p>
+
+</section>
+<div id="surprise" class="surprise" style="display:none;">
+
+    <h2 id="surpriseTitle">🎉 Surprise! 🎉</h2>
+
+    <p id="surpriseText">
+        Wishing you a birthday filled with happiness, success and beautiful memories.
+    </p>
+
+    <button id="viewMessageBtn" onclick="openMessageScene()">
+        View Message ❤️
+    </button>
+
+</div>
+
+<div id="gallery" class="gallery" style="display:none;">
+
+    <h2 class="memory-title" id="galleryTitle">📸 Beautiful Memories</h2>
+
+    <p class="memory-subtitle" id="gallerySubtitle">
+        Every picture holds a beautiful story ❤️
+    </p>
+
+    <img id="slider" src="../images/gallery/placeholder-1.png" alt="Memory">
+    <div class="controls">
+    <button onclick="prevPhoto()">⬅ Prev</button>
+    <button onclick="nextPhoto()">Next ➡</button>
+</div>
+
+</div>
+
+     <div id="videoSection" style="display:none;">
+
+    <h2 id="videoTitle">🐶 Funny Memory 🐶</h2>
+
+    <!-- Video players are rendered here from content.js > videoFiles -->
+    <div id="videoList"></div>
+
+    <br><br>
+
+    <button onclick="showLetter()">
+    💌 Read My Special Letter ❤️
+</button>
+</div>
+  <div id="letterSection" style="display:none;">
+
+    <h2 id="letterTitle">💖 A Letter For You 💖</h2>
+
+    <p id="letterText">
+        Thank you for always being there. Every memory with you is priceless.
+        May your life be filled with happiness, success, and endless smiles.
+        Happy Birthday! ❤️🎂
+    </p>
+  </div>
+
+<section class="thanks" id="thanksSection" style="display:none;">
+
+    <h2 id="thanksTitle">❤️ Thank You ❤️</h2>
+
+    <p id="thanksText">
+Thank you for every laugh,<br>
+every memory,<br>
+and every moment we shared.<br><br>
+
+May all your dreams come true. ❤️<br><br>
+
+Happy Birthday 🎂✨
+</p>
+    <h3 id="thanksHeading">Happy Birthday 🎂</h3>
+
+<button id="backToTopBtn" onclick="window.scrollTo({
+top:0,
+behavior:'smooth'
+})">
+⬆ Back to Top
+</button>
+
+</section>
+
+<!-- ===================== FULL-SCREEN MESSAGE SCENE =====================
+     Opened by "View Message ❤️". Background, heading and message text
+     all come from content.js (messageBackground / messageHeading /
+     finalMessage). Delete nothing here — edit content.js instead. -->
+<div id="messageScene" class="message-scene" style="display:none;" aria-hidden="true">
+    <div class="message-scene__bg" id="messageBg"></div>
+    <div class="message-scene__overlay"></div>
+    <div class="message-scene__particles" id="messageParticles"></div>
+    <div class="message-scene__content">
+        <h2 class="message-scene__heading" id="messageHeading" lang="ar" dir="rtl">ملك 🤍</h2>
+        <!-- Text is filled from content.js > finalMessage and typed out
+             character by character, so this element stays empty here. -->
+        <p class="message-scene__body" id="messageBody" lang="ar" dir="rtl"></p>
+        <!-- This scene is the end of the experience: there is no
+             "Continue" any more, only a way back to the Love Letter. -->
+        <button class="message-scene__btn message-scene__btn--ghost" id="backToFirstBtn" onclick="backToFirstPage()">Back to First Page</button>
+    </div>
+</div>
+<!-- ==================================================================== -->
+
+<audio id="music" loop>
+    <source src="../audio/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<!-- Central content first: script.js reads window.BIRTHDAY_CONTENT -->
+<script src="content.js"></script>
+<script src="script.js"></script>
+</body>
+
+</html>
