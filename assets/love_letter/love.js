@@ -14,7 +14,6 @@ const nockEl        = $('nock');
 const hint          = $('hint');
 const hintText      = $('hintText');
 const win           = $('window');
-const winWrap       = $('winwrap');
 const content       = $('content');
 const title         = $('title');
 const catCanvas     = $('cat');
@@ -523,7 +522,7 @@ function sayYes(){
   content.appendChild(fh);
 
   content.classList.add('is-won');
-  winWrap.classList.add('is-celebrate');
+  win.classList.add('is-celebrate');
   if (!reduceMotion){ heartBurst(); celebrate(); }
 }
 
@@ -664,7 +663,7 @@ function reset(){
   finalText.hidden = true;
   finalText.classList.remove('is-show');
   content.classList.remove('is-won');
-  winWrap.classList.remove('is-celebrate');
+  win.classList.remove('is-celebrate');
   content.querySelectorAll('.cat-heart, .burst').forEach((el) => el.remove());
   stopCelebrate();             // halt the confetti loop + spawner
   rainBox.replaceChildren();   // clear any celebration hearts still on screen
