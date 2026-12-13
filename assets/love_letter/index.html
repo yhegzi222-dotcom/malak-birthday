@@ -60,6 +60,9 @@
     </div>
 
     <!-- STATE 2: opened "LOVE" window -->
+    <!-- .winwrap only carries the pulsing outer glow (opacity-animated, GPU-composited)
+         so the window itself never has to repaint its box-shadow every frame -->
+    <div class="winwrap" id="winwrap">
     <section class="window" id="window" aria-hidden="true">
       <header class="titlebar">
         <span class="titlebar__name">LOVE</span>
@@ -92,6 +95,7 @@
         </p>
       </div>
     </section>
+    </div>
   </main>
 
   <script type="module" src="./love.js"></script>

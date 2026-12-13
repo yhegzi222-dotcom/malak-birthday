@@ -131,7 +131,22 @@ body{
 
 /* both stages occupy the same cell so they cross-fade in place */
 .stage,
-.window{ grid-area:1 / 1; position:relative; z-index:1; }
+.window,
+.winwrap{ grid-area:1 / 1; position:relative; z-index:1; }
+/* the wrapper shrink-wraps the window and hosts the pulsing celebration glow;
+   the glow animates opacity only (compositor-friendly) instead of the
+   window animating box-shadow (which forced a repaint every frame) */
+.winwrap{
+  justify-self:center; align-self:center;
+  width:fit-content; height:fit-content;
+}
+.winwrap::before{
+  content:""; position:absolute; inset:0;
+  border-radius:12px;
+  box-shadow:0 0 42px 6px rgba(226,59,78,.4);
+  opacity:0;
+  pointer-events:none;
+}
 
 /* ============================================================
    STATE 1 — CUPID AIM GAME
@@ -364,11 +379,13 @@ body{
 .window.is-open .heartrow > *:nth-child(4){ transition-delay:.60s; }
 .window.is-open .heartrow > *:nth-child(5){ transition-delay:.66s; }
 
-/* celebratory glow once you say yes */
-.window.is-celebrate{ animation:winGlow 1.7s ease-in-out infinite; }
+/* celebratory glow once you say yes — painted by .winwrap::before so only
+   its opacity pulses (composited on the GPU); the window's own box-shadow
+   stays static and never repaints */
+.winwrap.is-celebrate::before{ animation:winGlow 1.7s ease-in-out infinite; }
 @keyframes winGlow{
-  0%,100%{ box-shadow:0 22px 44px -20px rgba(122,34,48,.5), 0 0 0 0 rgba(226,59,78,0); }
-  50%    { box-shadow:0 22px 52px -18px rgba(122,34,48,.55), 0 0 42px 6px rgba(226,59,78,.4); }
+  0%,100%{ opacity:0; }
+  50%    { opacity:1; }
 }
 
 /* ---- title bar ---- */
@@ -608,7 +625,7 @@ body{
   .fx__aurora::before,
   .fx__aurora::after,
   .fx__grain,
-  .window.is-celebrate,
+  .winwrap.is-celebrate::before,
   .btn--yes::before,
   .content.is-won .cat,
   .content.is-won .cat-heart{ animation:none; }
