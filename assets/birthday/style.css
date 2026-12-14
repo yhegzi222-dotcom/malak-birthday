@@ -784,7 +784,9 @@ h3{
 }
 
 /* ============================================================
-   FULL-SCREEN MESSAGE SCENE (opened by "View Message ❤️")
+   FULL-SCREEN MESSAGE SCENE — the LAST screen of the experience.
+   script.js opens it automatically ~7s after the original
+   gallery -> video -> letter -> thanks -> fireworks chain ends.
    Background / heading / text come from content.js.
    ============================================================ */
 .message-scene{

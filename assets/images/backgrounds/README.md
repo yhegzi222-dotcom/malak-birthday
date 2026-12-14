@@ -1,13 +1,15 @@
-# 🖼️ Full-screen background of the final "View Message ❤️" scene
+# 🖼️ Full-screen background of the final message scene
 
 This folder holds the **photo behind the final message** — the picture of
 you and Malak.
 
-**Current background: `malak-and-moon.png`** (both of you, portrait).
-It is wired in at `assets/birthday/content.js`:
+**Current background: `malak-and-moon.webp`** (both of you, portrait;
+the same picture as `malak-and-moon.png` but ~17x smaller, which is why
+the webp is the one wired in). It is connected in
+`assets/birthday/content.js`:
 
 ```js
-messageBackground: "../images/backgrounds/malak-and-moon.png",
+messageBackground: "../images/backgrounds/malak-and-moon.webp",
 ```
 
 To swap it for another photo:

@@ -18,10 +18,14 @@ platform's own browser engine — an embedded WebView on Android/iOS, a real
 **Part 2 — Birthday Surprise**
 
 5. A Flutter **Continue** button fades in and opens the birthday website.
-6. Open the gift box.
-7. The final Arabic birthday message is typed out character by character over
-   a personal photo, with a blinking RTL cursor.
-8. **Back to First Page** resets everything and returns to the bow and arrow,
+6. Open the gift box → the surprise screen (confetti + music start).
+7. **View Memories ❤️** opens the original photo gallery (Prev / Next)
+   with the videos underneath, then **Read My Special Letter** leads to
+   the letter, the thanks section and the fireworks.
+8. ~7 seconds after the fireworks the final Arabic birthday message is
+   typed out character by character over a personal photo, with a
+   blinking RTL cursor — it opens by itself as the last screen.
+9. **Back to First Page** resets everything and returns to the bow and arrow,
    so the whole experience can be played again from the start — indefinitely.
 
 Nothing follows the final message screen: it is the permanent ending, and the
@@ -87,5 +91,5 @@ flutter build apk --debug       # → build/app/outputs/flutter-apk/app-debug.ap
 
 ## Credits
 
-- Love Letter project — [hasib41/love-letter](https://github.com/hasib41/love-letter) (MIT), copied unchanged except two text values.
+- Love Letter project — [hasib41/love-letter](https://github.com/hasib41/love-letter) (MIT), copied unchanged except the intended custom texts (first screen, window title, the question line, the YES/NO hearts and the final message) and the removed "CODE & CHILL" badge.
 - Birthday website template — [gorairaju699-coder/Premium-Birthday-Website](https://github.com/gorairaju699-coder/Premium-Birthday-Website), personalised through `assets/birthday/content.js`.

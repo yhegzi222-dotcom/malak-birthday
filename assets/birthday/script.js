@@ -136,7 +136,8 @@ function showGallery() {
     }
 }
 
-/* ---- full-screen message scene (opened by "View Message ❤️") ---------- */
+/* ---- full-screen message scene (LAST screen: opened by this file 7s
+        after the original chain finishes, see fireworkShow below) -------- */
 function openMessageScene() {
 
     const scene = document.getElementById("messageScene");
