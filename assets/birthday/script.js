@@ -302,12 +302,13 @@ function startMessageTypewriter() {
 }
 
 /* ---- the message scene is the END of the experience -------------------
-   There is no "Continue" and no closeMessageScene() any more: once the
-   Arabic message has finished typing the visitor stays here for as long
-   as they want. The only way out is "Back to First Page" below, which
-   returns to the Love Letter. The template's gallery / video / letter /
-   thanks sections are therefore never reached — their code is left
-   untouched but has no caller left. */
+   The original template chain is fully restored and reachable:
+   gift -> surprise -> gallery (Prev/Next) -> video -> letter -> thanks ->
+   fireworks. When that chain finishes, showLetter() opens this scene, so
+   it stays the LAST screen. There is no "Continue" and no
+   closeMessageScene(): once the Arabic message has finished typing the
+   visitor stays here for as long as they want, and the only way out is
+   "Back to First Page" below, which returns to the Love Letter. */
 
 /* ---- "Back to First Page" (message scene) ----------------------------
    Sets a flag the Flutter host polls (the same mechanism used the other
@@ -456,6 +457,15 @@ function showLetter(){
 
     setTimeout(() => {
         fireworkShow();
+
+        /* The Arabic message scene is the LAST screen of the experience.
+           The original template simply ends here (its "Back to Top" button
+           stays exactly as it was), so the scene is opened automatically
+           once the thank-you note and the firework show (8 bursts, 4 s)
+           have had their moment. There is no "Continue" button — the only
+           way out of the scene is "Back to First Page" (see
+           backToFirstPage() below), which returns to the Love Letter. */
+        setTimeout(openMessageScene, 7000);
     }, 800);
 
 },1000);

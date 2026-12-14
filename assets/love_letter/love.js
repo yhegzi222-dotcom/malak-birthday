@@ -131,17 +131,12 @@ function spawnConfetti(scale = 1){
   for (const L of LAYERS){
     const layer = document.createElement('div');
     layer.className = 'confetti__layer';
-    // NOTE: the far-layer blur is applied per heart (below), NOT on the layer.
-    // A layer-wide filter forced a full-viewport re-blur every frame the
-    // hearts drifted inside it — the single most expensive thing on this page
-    // on phones. Per-heart blur looks identical (hearts barely overlap) and
-    // only ever filters a few square pixels.
+    if (L.blur) layer.style.filter = `blur(${L.blur}px)`;
     layer.style.opacity = L.op;
     const count = Math.round(L.n * scale);
     for (let i = 0; i < count; i++){
       const h = document.createElement('span');
       h.className = 'heart';
-      if (L.blur) h.style.filter = `blur(${L.blur}px)`;
       const size = L.min + Math.random() * (L.max - L.min);
       h.style.width = h.style.height = size + 'px';
       h.style.left = Math.random() * 100 + 'vw';
@@ -612,12 +607,8 @@ function confettiTick(){
     p.vx *= DRAG_C; p.vy *= DRAG_C;
     p.x += p.vx; p.y += p.vy; p.rot += p.vrot; p.age += 1 / 60;
     const o = p.age < 0.1 ? p.age / 0.1 : Math.max(0, 1 - (p.age - 0.1) / p.life);
-    // integer rounding instead of toFixed(): toFixed is slow and this runs for
-    // every particle on every frame, and it allocated a fresh string pair each
-    // time (measured MajorGC during the celebration on the live page)
-    const op = Math.round(o * 100) / 100;
-    if (op !== p.op){ p.el.style.opacity = op; p.op = op; }
-    p.el.style.transform = 'translate3d(' + (p.x | 0) + 'px,' + (p.y | 0) + 'px,0) rotate(' + (p.rot | 0) + 'deg)';
+    p.el.style.opacity = o.toFixed(2);
+    p.el.style.transform = `translate3d(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px, 0) rotate(${p.rot | 0}deg)`;
     if (o <= 0 || p.y > H + 120){ p.el.remove(); confetti.splice(i, 1); }
   }
   if (confetti.length) confettiRAF = requestAnimationFrame(confettiTick);

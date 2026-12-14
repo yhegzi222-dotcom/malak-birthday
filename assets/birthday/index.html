@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <!-- Arabic display face used by the final "View Message" scene -->
+    <!-- Arabic display face used by the final message scene -->
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <!-- External CSS File -->
     <link rel="stylesheet" href="style.css">
@@ -68,8 +68,12 @@
         Wishing you a birthday filled with happiness, success and beautiful memories.
     </p>
 
-    <button id="viewMessageBtn" onclick="openMessageScene()">
-        View Message ❤️
+    <!-- ORIGINAL template behaviour restored: this button opens the
+         memories gallery (then video -> letter -> thanks -> fireworks).
+         The Arabic message scene is opened by script.js when that chain
+         finishes, so it stays the last screen of the experience. -->
+    <button id="viewMessageBtn" onclick="showGallery()">
+        View Memories ❤️
     </button>
 
 </div>
@@ -141,7 +145,9 @@ behavior:'smooth'
 </section>
 
 <!-- ===================== FULL-SCREEN MESSAGE SCENE =====================
-     Opened by "View Message ❤️". Background, heading and message text
+     Opened by script.js once the original template chain has finished
+     (gallery -> video -> letter -> thanks -> fireworks), so it stays the
+     LAST screen. Background, heading and message text
      all come from content.js (messageBackground / messageHeading /
      finalMessage). Delete nothing here — edit content.js instead. -->
 <div id="messageScene" class="message-scene" style="display:none;" aria-hidden="true">

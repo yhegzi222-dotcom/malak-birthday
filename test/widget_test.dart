@@ -283,13 +283,16 @@ void main() {
       });
     });
 
-    test('"View Memories" was replaced with "View Message"', () {
+    test('the surprise button opens the original memories gallery', () {
       final html = File('assets/birthday/index.html').readAsStringSync();
 
-      expect(html, contains('View Message ❤️'));
-      expect(html, isNot(contains('View Memories')));
-      // It opens the message scene instead of the gallery.
-      expect(html, contains('onclick="openMessageScene()"'));
+      // ORIGINAL template wording and handler are restored: this button
+      // walks the original chain gallery -> video -> letter -> thanks.
+      expect(html, contains('View Memories ❤️'));
+      expect(html, isNot(contains('View Message ❤️')));
+      expect(html, contains('onclick="showGallery()"'));
+      // The message scene markup is still on the page — script.js opens it
+      // when the chain finishes, so it stays the LAST screen.
       expect(html, contains('id="messageScene"'));
       // The central content file loads before the original script.
       expect(
@@ -353,17 +356,20 @@ void main() {
       // The typewriter is reset whenever the scene is (re)opened.
       expect(js, contains('stopMessageTypewriter'));
 
-      // The scene is the END of the experience: no Continue button, no
-      // close handler, and nothing that reveals the gallery after it.
+      // The scene is the END of the experience: no Continue button and no
+      // close handler — it is opened automatically once the restored
+      // original chain (gallery -> video -> letter -> thanks -> fireworks)
+      // has finished, and it never reveals the gallery *after* itself.
       expect(html, isNot(contains('messageContinueBtn')));
       expect(html, isNot(contains('closeMessageScene')));
       expect(js, isNot(contains('function closeMessageScene')));
       final content = File('assets/birthday/content.js').readAsStringSync();
       expect(content, isNot(contains('messageContinueLabel')));
-      // showGallery() has no caller left, so the gallery / video / letter
-      // / thanks sections can never appear after the message.
-      expect('showGallery()'.allMatches(js).length, 1, // its definition
-          reason: 'showGallery must not be reachable any more');
+      // The chain is reachable from the surprise button, and the scene is
+      // opened by showLetter() after the firework show.
+      expect(html, contains('onclick="showGallery()"'));
+      expect(js, contains('setTimeout(openMessageScene'),
+          reason: 'the message scene must open at the end of the chain');
       // …and the only way out is still "Back to First Page".
       expect(html, contains('onclick="backToFirstPage()"'));
     });

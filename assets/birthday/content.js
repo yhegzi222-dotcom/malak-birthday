@@ -52,10 +52,13 @@ window.BIRTHDAY_CONTENT = {
   surpriseText: "Wishing you a birthday filled with happiness, success and beautiful memories.",
 
   // The button that originally said "View Memories ❤️".
-  viewMessageLabel: "View Message ❤️",
+  // Original template wording: the button opens the memories gallery.
+  viewMessageLabel: "View Memories ❤️",
 
   /* ---------------------------------------------------------------------
-     FINAL MESSAGE SCENE  (opened by "View Message ❤️")
+     FINAL MESSAGE SCENE  (the LAST screen of the experience — script.js
+     opens it once the original gallery -> video -> letter -> thanks ->
+     fireworks chain has finished; there is deliberately no "Continue")
      --------------------------------------------------------------------- */
 
   // Heading of the full-screen scene (Arabic, RTL). "{name}" is replaced
